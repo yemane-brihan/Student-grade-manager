@@ -3,9 +3,9 @@ public class Student {
 
     private int id;
     private String name;
-    private int grade;
+    private double grade;
 
-    public  Student(int id, String name,int grade){
+    public  Student(int id, String name,double grade){
         this.name =name;
         this.id = id;
         this.grade =grade;
@@ -19,7 +19,7 @@ public class Student {
         return  id;
     }
 
-    public int getGrade(){
+    public double getGrade(){
         return  grade;
     }
 
@@ -31,7 +31,7 @@ this.name =name;
         this.id =id;
     }
 
-    public void setGrade(int grade){
+    public void setGrade(double grade){
         this.grade =grade;
     }
 
@@ -40,6 +40,6 @@ this.name =name;
     }
 
     public String toString(){
-        return  "name: "+ name +" grage:"+ grade + " id:"+ id;
+        return  "name: "+ name +" \nGrade:"+ grade + " \nid:"+ id;
     }
 }

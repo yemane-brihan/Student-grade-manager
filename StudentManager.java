@@ -1,10 +1,13 @@
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Iterator;
 import java.util.TreeSet;
 
 public class StudentManager {
     private ArrayList<Student> students = new ArrayList<>();
     ArrayList<Student> topTheeStudents = new ArrayList<>();
+    TreeSet<Student> sortedStudents = new TreeSet<>();
+    ArrayList<Student> sortedList = new ArrayList<>();
 
     public void addStudent(Student student) {
         for (Student s : students) {
@@ -18,32 +21,42 @@ public class StudentManager {
     }
 
     public void removeStudentById(int id) {
-        for (Student s : students) {
+        Iterator<Student> iterator = students.iterator();
+        while (iterator.hasNext()) {
+            Student s = iterator.next();
             if (s.getId() == id) {
-                students.remove(id);
+                iterator.remove();// remove student id have an bug it removes the id not the object
+                break;
             }
         }
     }
 
-    public String searchById(String name) {
+    public Student searchByName(String name) {
         for (Student s : students) {
-            if (s.getName().contains(name)) {
-                return name;
-            } else {
-                return null;
+            if (s.getName().equalsIgnoreCase(name)) {
+                return s;
+
             }
 
         }
         return null;
     }
 
-    public void displatStudents() {
-        for (Student s : students)
-            System.out.println(s);
+    public void displayStudents() {
+        for (Student s : students) {
+            if (s != null) {
+                 System.out.println(s);
+            }
+            
+          
+
+        }
+
     }
 
     public void sortByGrade() {
-        Comparator<Student> byGrade = Comparator.comparingInt(Student::getGrade)
+        Comparator<Student> byGrade = Comparator.comparingDouble(
+                Student::getGrade)
                 .reversed()
                 .thenComparing(Student::getId);
         // Comparator<Student> byGrade = new Comparator<Student>() {
@@ -55,8 +68,9 @@ public class StudentManager {
         // };
         int count = 0;
 
-        TreeSet<Student> sortedStudents = new TreeSet<>(byGrade);
+        sortedStudents = new TreeSet<>(byGrade);
         sortedStudents.addAll(students);
+        sortedList = new ArrayList<>(sortedStudents);
         for (Student s : sortedStudents)
             System.out.println(s);
         System.out.println("===================");
@@ -73,7 +87,7 @@ public class StudentManager {
         topTheeStudents.add(student);
     }
 
-    public void displayToThee() {
+    public void displayTopThree() {
         for (Student s : topTheeStudents) {
             System.out.println(s);
         }
@@ -82,16 +96,16 @@ public class StudentManager {
     public void calculateMedian() {
 
         double median = 0;
-        if (students.size() == 0) {
+        if (sortedList.size() == 0) {
             return;
         } else {
 
-            if (students.size() % 2 == 0) {
-                int getfirst = students.size() / 2;
-                int getSecond = students.size() / 2 - 1;
+            if (sortedList.size() % 2 == 0) {
+                int getfirst = sortedList.size() / 2;
+                int getSecond = sortedList.size() / 2 - 1;
 
-                double one = students.get(getfirst).getGrade();
-                double two = students.get(getSecond).getGrade();
+                double one = sortedList.get(getfirst).getGrade();
+                double two = sortedList.get(getSecond).getGrade();
 
                 median = (one + two) / 2;
                 System.out.println("Median:" + median);
@@ -99,14 +113,11 @@ public class StudentManager {
             }
 
             else {
-                int one = (students.size()) / 2;
-                one -= 1;
-                median = students.get(one).getGrade();
+                int one = (sortedList.size()) / 2;
+                median = sortedList.get(one).getGrade();
             }
         }
 
     }
-
-    
 
 }
