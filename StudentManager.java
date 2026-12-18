@@ -4,6 +4,7 @@ import java.util.TreeSet;
 
 public class StudentManager {
     private ArrayList<Student> students = new ArrayList<>();
+    ArrayList<Student> topTheeStudents = new ArrayList<>();
 
     public void addStudent(Student student) {
         for (Student s : students) {
@@ -60,7 +61,7 @@ public class StudentManager {
             System.out.println(s);
         System.out.println("===================");
         for (Student s : sortedStudents) {
-            displayTopthree(s);
+            addTopthree(s);
             count++;
             if (count >= 3)
                 break;
@@ -68,8 +69,44 @@ public class StudentManager {
 
     }
 
-    public void displayTopthree(Student student) {
-        System.out.println(student);
+    public void addTopthree(Student student) {
+        topTheeStudents.add(student);
     }
+
+    public void displayToThee() {
+        for (Student s : topTheeStudents) {
+            System.out.println(s);
+        }
+    }
+
+    public void calculateMedian() {
+
+        double median = 0;
+        if (students.size() == 0) {
+            return;
+        } else {
+
+            if (students.size() % 2 == 0) {
+                int getfirst = students.size() / 2;
+                int getSecond = students.size() / 2 - 1;
+
+                double one = students.get(getfirst).getGrade();
+                double two = students.get(getSecond).getGrade();
+
+                median = (one + two) / 2;
+                System.out.println("Median:" + median);
+
+            }
+
+            else {
+                int one = (students.size()) / 2;
+                one -= 1;
+                median = students.get(one).getGrade();
+            }
+        }
+
+    }
+
+    
 
 }
