@@ -26,6 +26,7 @@ public class StudentManager {
             Student s = iterator.next();
             if (s.getId() == id) {
                 iterator.remove();// remove student id have an bug it removes the id not the object
+                sortByGrade();
                 break;
             }
         }
@@ -45,10 +46,8 @@ public class StudentManager {
     public void displayStudents() {
         for (Student s : students) {
             if (s != null) {
-                 System.out.println(s);
+                System.out.println(s);
             }
-            
-          
 
         }
 
@@ -59,44 +58,53 @@ public class StudentManager {
                 Student::getGrade)
                 .reversed()
                 .thenComparing(Student::getId);
-        // Comparator<Student> byGrade = new Comparator<Student>() {
-        // @Override
-        // public int compare(Student s1, Student s2) {
-        // return Integer.compare(s2.getGrade(), s1.getGrade());
-        // }
-
-        // };
-        int count = 0;
 
         sortedStudents = new TreeSet<>(byGrade);
         sortedStudents.addAll(students);
         sortedList = new ArrayList<>(sortedStudents);
-        for (Student s : sortedStudents)
-            System.out.println(s);
-        System.out.println("===================");
+        sortTopThreeStudents();
+
+       
+
+    }
+     
+    public void sortTopThreeStudents(){
+       topTheeStudents.clear();
+        int count = 0;
         for (Student s : sortedStudents) {
             addTopthree(s);
             count++;
             if (count >= 3)
                 break;
-        }
+        }  
 
     }
+  
 
     public void addTopthree(Student student) {
         topTheeStudents.add(student);
     }
 
     public void displayTopThree() {
+        sortByGrade();
         for (Student s : topTheeStudents) {
             System.out.println(s);
         }
     }
 
+      public void displaySortedStudents() {
+        sortByGrade();
+        for (Student s : sortedStudents)
+            System.out.println(s);
+        System.out.println("===================");
+    }
+
     public void calculateMedian() {
+        sortByGrade();
 
         double median = 0;
         if (sortedList.size() == 0) {
+          System.out.println("No sorted student found.");
             return;
         } else {
 
@@ -108,7 +116,7 @@ public class StudentManager {
                 double two = sortedList.get(getSecond).getGrade();
 
                 median = (one + two) / 2;
-                System.out.println("Median:" + median);
+                
 
             }
 
@@ -117,6 +125,8 @@ public class StudentManager {
                 median = sortedList.get(one).getGrade();
             }
         }
+        System.out.println("Median:" + median);
+   
 
     }
 

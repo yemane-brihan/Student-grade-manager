@@ -101,7 +101,7 @@ public class Menu {
     }
 
     public void displaySortStudents() {
-        studentManager.sortByGrade();
+        studentManager.displaySortedStudents();
     }
 
     public void displayTopThreeStudents() {
